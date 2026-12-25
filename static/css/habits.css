@@ -1,0 +1,249 @@
+/* Neo-Brutalist Habit Graphs & Editor Styling */
+.graph-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.graph-controls select {
+  flex: 1 1 210px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  background: var(--bg-paper);
+}
+
+.range-toggles {
+  display: flex;
+  gap: 8px;
+}
+
+.chart-wrap {
+  position: relative;
+  height: 270px;
+  width: 100%;
+  padding: 12px;
+  background: var(--bg-paper);
+  border: var(--border-thick);
+  box-shadow: 3px 3px 0px var(--ink);
+}
+
+.chart-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.habit-color-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 2px solid #111111;
+  box-shadow: 2px 2px 0 #111111;
+  color: #111111;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.habit-editor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.habit-editor-row {
+  min-width: 0;
+  padding: 10px 12px;
+  border: var(--border-thick);
+  box-shadow: 4px 4px 0px var(--ink);
+  background: var(--bg-paper);
+}
+
+.habit-editor-row.archived {
+  opacity: 0.7;
+  background: #E5E7EB;
+}
+
+.habit-editor-summary,
+.habit-editor-identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.habit-editor-summary {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.habit-editor-identity {
+  flex: 1 1 auto;
+}
+
+.habit-color-dot {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  border: 2px solid #111111;
+  border-radius: 50%;
+}
+
+.habit-editor-name {
+  min-width: 0;
+  color: #111111;
+  font-family: var(--font-display);
+  overflow-wrap: anywhere;
+}
+
+.habit-edit-toggle,
+.habit-editor-summary .btn-toggle-active {
+  min-height: 36px;
+  padding: 5px 10px;
+  font-size: 0.76rem;
+}
+
+.habit-editor-summary .status-badge.archived {
+  padding: 3px 6px;
+  font-size: 0.64rem;
+}
+
+.habit-edit-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  width: 100%;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 2px dashed #111111;
+}
+
+.habit-edit-panel label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.habit-edit-panel label input[type="text"] {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.habit-color-input {
+  width: 48px;
+  height: 44px;
+  padding: 2px;
+  border: 2px solid #111111;
+  background: #fff;
+  cursor: pointer;
+}
+
+.habit-edit-actions {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.habit-edit-actions button {
+  min-height: 42px;
+  padding: 7px 12px;
+  font-size: 0.76rem;
+}
+
+.habit-save-button {
+  background: var(--accent-mint);
+  color: var(--ink);
+}
+
+.habit-editor-error {
+  margin: 10px 0 0;
+  color: #9B1C1C;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.status-badge {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border: 2px solid var(--ink);
+  background: var(--accent-mint);
+  color: var(--ink);
+}
+
+.btn-toggle-archive {
+  background: var(--accent-coral);
+  color: var(--ink);
+}
+
+.btn-toggle-active {
+  background: var(--accent-mint);
+  color: var(--ink);
+}
+
+.status-badge.archived {
+  background: var(--accent-coral);
+  color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  #view-habits,
+  #view-habits > *,
+  .chart-wrap,
+  .habit-editor-list,
+  .habit-editor-row {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .graph-controls,
+  .range-toggles {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .habit-editor-row {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .habit-editor-summary {
+    gap: 8px;
+  }
+
+  .habit-edit-panel {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .habit-edit-actions {
+    gap: 6px;
+  }
+
+  .habit-edit-actions button {
+    flex: 1 1 auto;
+  }
+
+  .chart-wrap {
+    padding: 8px;
+  }
+}

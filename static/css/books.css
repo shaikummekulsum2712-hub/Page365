@@ -1,0 +1,506 @@
+/* Focused monthly calendar and shared physical-book page styling */
+.calendar-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calendar-toolbar h2 {
+  margin: 0;
+}
+
+.calendar-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+/* 7-Column Calendar Grid */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 6px 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.calendar-cell {
+  min-height: 70px;
+  padding: 6px;
+  border: 2px solid var(--ink);
+  background: var(--bg-paper);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+button.calendar-cell {
+  width: 100%;
+  min-width: 0;
+  font-family: inherit;
+  color: var(--ink);
+}
+
+.calendar-cell.empty {
+  background: transparent;
+  border-color: transparent;
+}
+
+.calendar-cell.logged {
+  border: var(--border-thick);
+  box-shadow: 3px 3px 0px var(--ink);
+  background: var(--accent-yellow);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.calendar-cell.logged:nth-child(even) {
+  background: var(--accent-mint);
+}
+
+.calendar-cell.logged:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--ink);
+}
+
+.calendar-cell-day {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.calendar-cell-page {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.72rem;
+  color: var(--ink);
+}
+
+.calendar-cell-photo {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* 2-layer 3D physical book container */
+.book-stage {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 230px);
+  min-height: 440px;
+  max-height: 620px;
+  perspective: 1800px;
+}
+
+.book-page {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  border: var(--border-thick);
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.03) 6%, transparent 15%),
+    #FFFDF9;
+  box-shadow: 4px 4px 0px #E5E0D5, 7px 7px 0px #111111;
+  padding: 22px 26px 22px 36px;
+}
+
+/* Top-right dog-ear corner accent */
+.book-page::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 24px 24px 0;
+  border-color: transparent var(--bg-paper) transparent transparent;
+  box-shadow: -2px 2px 0 var(--ink);
+  pointer-events: none;
+}
+
+.book-under-page {
+  z-index: 1;
+}
+
+.book-active-page {
+  z-index: 2;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  will-change: transform, filter;
+}
+
+.book-active-page.flip-next {
+  animation: leafFlipNext 0.42s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+}
+
+.book-active-page.flip-prev {
+  animation: leafFlipPrev 0.42s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+}
+
+@keyframes leafFlipNext {
+  0% {
+    transform: rotateY(0deg);
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(0.84);
+  }
+  100% {
+    transform: rotateY(-110deg);
+    filter: brightness(0.72);
+  }
+}
+
+@keyframes leafFlipPrev {
+  0% {
+    transform: rotateY(-110deg);
+    filter: brightness(0.72);
+  }
+  50% {
+    filter: brightness(0.86);
+  }
+  100% {
+    transform: rotateY(0deg);
+    filter: brightness(1);
+  }
+}
+
+/* Clickable left/right edge hotspots for page turning */
+.book-edge-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40px;
+  z-index: 4;
+  cursor: pointer;
+}
+
+.book-edge-prev {
+  left: 0;
+}
+
+.book-edge-next {
+  right: 0;
+}
+
+.book-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.book-page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: var(--border-thick);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.calendar-preview-card {
+  max-width: 680px;
+}
+
+.book-page-meta strong {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  background: var(--accent-yellow);
+  border: 2px solid var(--ink);
+  padding: 2px 8px;
+}
+
+.book-note-block {
+  margin-bottom: 14px;
+  white-space: pre-wrap;
+  padding: 14px;
+  border: 2px solid #111111;
+  background-color: #fffdf7;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    rgba(17, 17, 17, 0.1) 27px,
+    rgba(17, 17, 17, 0.1) 28px
+  );
+  color: #111111;
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+
+.book-note-label {
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.photo-carousel {
+  position: relative;
+  z-index: 5;
+  margin-bottom: 12px;
+}
+
+.photo-grid {
+  display: block;
+  padding: 0;
+}
+
+.photo-carousel-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.photo-carousel-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.photo-carousel-button {
+  min-width: 42px;
+  min-height: 38px;
+  border: 2px solid #111111;
+  box-shadow: 2px 2px 0 #111111;
+  background: var(--accent-yellow);
+  color: #111111;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.photo-carousel-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.photo-carousel-counter {
+  padding: 4px 9px;
+  border: 2px solid #111111;
+  background: #fffdf7;
+  color: #111111;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.photo-carousel-track {
+  display: flex;
+  width: 100%;
+  height: 260px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 3px solid #111111;
+  background: var(--bg-paper);
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.photo-carousel-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.photo-carousel-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.photo-carousel-slide .photo-remove {
+  top: 8px;
+  right: 8px;
+}
+
+.lightbox {
+  z-index: 120;
+  background: rgba(17, 17, 17, 0.96);
+}
+
+.lightbox img {
+  max-width: 96vw;
+  max-height: 92vh;
+  border: 3px solid #111111;
+  background: #fffdf7;
+  box-shadow: 8px 8px 0 var(--accent-yellow);
+}
+
+.lightbox-close {
+  width: auto;
+  min-width: 120px;
+  height: 46px;
+  padding: 0 12px;
+  border-radius: 0;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+@media (max-width: 600px) {
+  #view-calendar,
+  #view-calendar > *,
+  .calendar-toolbar-card,
+  .calendar-card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .calendar-toolbar,
+  .calendar-toolbar label {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .book-stage {
+    height: auto;
+    min-height: 62vh;
+    max-height: none;
+  }
+
+  .book-page {
+    padding: 16px 16px 20px 24px;
+  }
+
+  .calendar-grid {
+    gap: 4px;
+  }
+
+  .calendar-cell {
+    min-height: 64px;
+    padding: 4px 2px;
+  }
+
+  .calendar-cell-page {
+    font-size: 0;
+  }
+
+  .calendar-cell-page::after {
+    content: attr(data-page);
+    font-size: 0.6rem;
+  }
+
+  .photo-carousel-track {
+    height: 220px;
+  }
+}
+
+.book-habit-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.book-habit-pill {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0px var(--ink);
+  background: var(--accent-mint);
+  color: var(--ink);
+}
+
+/* Recap Card Modal */
+.recap-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(17, 17, 17, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.recap-modal-card {
+  width: 100%;
+  max-width: 640px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #FFFDF7;
+  margin-bottom: 0;
+}
+
+.recap-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.recap-stat-box {
+  flex: 1 1 170px;
+  padding: 12px 14px;
+  background: var(--accent-yellow);
+  border: var(--border-thick);
+  box-shadow: 4px 4px 0px var(--ink);
+}
+
+.recap-stat-box:nth-child(2) {
+  background: var(--accent-mint);
+}
+
+.recap-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.recap-stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-top: 4px;
+  color: var(--ink);
+}
+
+#recap-reflection {
+  background-color: #FFFDF7;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    rgba(17, 17, 17, 0.16) 27px,
+    rgba(17, 17, 17, 0.16) 28px
+  );
+  line-height: 28px;
+  padding: 6px 12px;
+}

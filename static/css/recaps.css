@@ -1,0 +1,243 @@
+/* Neo-Brutalist Weekly & Monthly Recaps, Settings & Goal Crushed Styling */
+.recap-book-title {
+  margin: 0 0 6px;
+  color: #111111;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 4vw, 1.5rem);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.recap-selector-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.recap-categories-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.recap-cat-card {
+  padding: 14px;
+  background: var(--bg-paper);
+  border: var(--border-thick);
+  box-shadow: 4px 4px 0px var(--ink);
+}
+
+.recap-cat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.recap-cat-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  text-transform: uppercase;
+  background: var(--accent-yellow);
+  border: 2px solid var(--ink);
+  padding: 2px 8px;
+}
+
+.recap-cat-delete {
+  min-height: 32px;
+  padding: 3px 8px;
+  background: var(--accent-coral);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0px var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.recap-cat-answer {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+}
+
+.recap-cat-read-answer {
+  min-height: 24px;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.recap-archive-card {
+  margin-top: 18px;
+}
+
+.recap-archive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recap-archive-item {
+  padding: 12px;
+  border: var(--border-thick);
+  box-shadow: 4px 4px 0 var(--ink);
+  background: var(--bg-paper);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.recap-archive-item:hover {
+  background: var(--accent-yellow);
+}
+
+.recap-archive-item h3 {
+  margin: 0 0 6px;
+}
+
+.recap-archive-preview,
+.recap-archive-date {
+  display: block;
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.recap-archive-date {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.recap-archive-action {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ai-key-status {
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 7px 10px;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  background: var(--accent-mint);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.read-card-mode .recap-category-controls,
+.read-card-mode .recap-cat-delete,
+.read-card-mode #save-recap-btn {
+  display: none;
+}
+
+.read-card-mode .recap-cat-card {
+  background: #fffdf7;
+}
+
+#recap-status.stamped {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.recap-ai-card {
+  background: #FFFDF7;
+  border-color: var(--ink);
+}
+
+.ai-wrap-output ul {
+  margin: 8px 0 12px;
+  padding-left: 20px;
+}
+
+.ai-wrap-output li {
+  margin-bottom: 6px;
+}
+
+.ai-win-pill {
+  display: inline-block;
+  margin: 4px 6px 4px 0;
+  padding: 4px 10px;
+  background: var(--accent-mint);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0px var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.goal-crushed-badge {
+  margin-top: 4px;
+  padding: 8px 14px;
+  background: var(--accent-mint);
+  border: var(--border-thick);
+  box-shadow: 4px 4px 0px var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg-paper);
+  border: var(--border-thick);
+  box-shadow: 3px 3px 0px var(--ink);
+  cursor: pointer;
+}
+
+.toggle-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  #view-recaps,
+  #view-recaps > *,
+  .recap-selector-bar,
+  .recap-archive-card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .recap-selector-bar,
+  .recap-selector-bar .toggle-group,
+  .recap-selector-bar .inline-row,
+  .recap-cat-header,
+  .recap-archive-item {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .recap-selector-bar .inline-row {
+    width: 100%;
+  }
+
+  .recap-selector-bar input[type="week"],
+  .recap-selector-bar input[type="month"] {
+    flex: 1 1 120px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .recap-cat-card,
+  .recap-archive-item {
+    width: 100%;
+    max-width: 100%;
+  }
+}

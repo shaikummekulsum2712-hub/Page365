@@ -1,0 +1,109 @@
+/* Goal-completion toast and completed-goals trophy wall */
+.accomplishment-toast {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  z-index: 140;
+  width: max-content;
+  max-width: calc(100vw - 28px);
+  transform: translateX(-50%);
+  padding: 12px 16px;
+  border: 3px solid #111111;
+  box-shadow: 5px 5px 0 #111111;
+  background: var(--accent-mint);
+  color: #111111;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.accomplishments-header h1 {
+  margin: 0;
+}
+
+.accomplishments-count {
+  padding: 7px 10px;
+  border: 3px solid #111111;
+  box-shadow: 3px 3px 0 #111111;
+  background: var(--accent-mint);
+  color: #111111;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.accomplishments-list {
+  display: grid;
+  gap: 16px;
+}
+
+.accomplishment-card {
+  position: relative;
+  margin: 0;
+  padding-left: 64px;
+  background: #fffdf7;
+}
+
+.accomplishment-card:nth-child(even) {
+  background: #fff8d8;
+}
+
+.accomplishment-trophy {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  font-size: 1.7rem;
+}
+
+.accomplishment-goal {
+  margin: 0 0 14px;
+  color: #111111;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.accomplishment-meta {
+  margin: 8px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.accomplishment-crushed-date {
+  display: inline-block;
+  padding: 5px 8px;
+  border: 2px solid #111111;
+  background: var(--accent-mint);
+}
+
+.accomplishments-empty {
+  margin: 0;
+  background: #fffdf7;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  #view-accomplishments,
+  #view-accomplishments > *,
+  .accomplishments-list {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .accomplishments-header {
+    align-items: flex-start;
+  }
+
+  .accomplishment-card {
+    padding-left: 54px;
+  }
+
+  .accomplishment-trophy {
+    left: 12px;
+  }
+}

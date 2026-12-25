@@ -1,0 +1,477 @@
+/* Neo-Brutalist Onboarding & Today's Daily Dump Ledger Styling */
+.section-header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 0.03em;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  background: var(--bg-card);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-hard);
+}
+
+.page-header h1 {
+  margin: 0;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  background: var(--accent-yellow);
+  border: var(--border-thick);
+  padding: 6px 12px;
+  box-shadow: 3px 3px 0px var(--ink);
+}
+
+.page-header .subtitle {
+  margin-top: 10px;
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+  background: var(--bg-paper);
+  border: 2px solid var(--ink);
+  padding: 4px 10px;
+  color: var(--ink);
+}
+
+.reminder-pill {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--accent-mint);
+  border: var(--border-thick);
+  box-shadow: 3px 3px 0px var(--ink);
+  padding: 6px 12px;
+}
+
+.field-group {
+  margin-top: 18px;
+  margin-bottom: 18px;
+}
+
+.habit-draft-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.habit-draft-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--bg-paper);
+  border: var(--border-thick);
+  box-shadow: 3px 3px 0px var(--ink);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.remove-btn {
+  background: var(--accent-coral);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  line-height: 22px;
+  text-align: center;
+}
+
+/* Future Note Time-Capsule Banner */
+.banner {
+  background: var(--accent-yellow);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-hard);
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.banner-inner {
+  border: 2px dashed var(--ink);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.banner-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.banner-stamp {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--accent-yellow);
+  padding: 3px 8px;
+  margin-bottom: 4px;
+}
+
+.banner-note-text {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.btn-mark-done {
+  cursor: pointer;
+  background: var(--accent-mint);
+  color: var(--ink);
+  border: var(--border-thick);
+  box-shadow: 3px 3px 0px var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 7px 12px;
+  white-space: nowrap;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.btn-mark-done:hover,
+.btn-mark-done:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--ink);
+}
+
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.card-header-row h2 {
+  margin: 0;
+}
+
+.file-label {
+  display: inline-block;
+  margin: 0;
+}
+
+/* Photo Polaroid Strip */
+.photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 6px 2px;
+}
+
+.photo-thumb {
+  position: relative;
+  width: 106px;
+  background: #FFFFFF;
+  border: var(--border-thick);
+  box-shadow: 4px 4px 0px var(--ink);
+  padding: 6px 6px 18px;
+  transform: rotate(-1.5deg);
+  transition: transform 0.12s ease;
+}
+
+.photo-thumb:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+.photo-thumb:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.photo-thumb img {
+  display: block;
+  width: 100%;
+  height: 86px;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+}
+
+.photo-remove {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0px var(--ink);
+  background: var(--accent-coral);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  line-height: 20px;
+  text-align: center;
+  padding: 0;
+}
+
+.target-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.target-label {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--ink);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.quick-dates {
+  display: flex;
+  gap: 8px;
+}
+
+/* Chunky 1-5 Habit Rating Blocks */
+.habit-rating-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.habit-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg-paper);
+  border: var(--border-thick);
+  box-shadow: 3px 3px 0px var(--ink);
+}
+
+.habit-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.score-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.score-btn {
+  width: 44px;
+  height: 44px;
+  border: var(--border-thick);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0px var(--ink);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.1s ease;
+}
+
+.score-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--ink);
+}
+
+.score-btn.selected {
+  background: var(--accent-mint);
+  color: var(--ink);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--ink);
+}
+
+.save-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.save-status {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+  min-height: 28px;
+}
+
+.save-status.stamped {
+  background: var(--accent-mint);
+  border: var(--border-thick);
+  box-shadow: 3px 3px 0px var(--ink);
+  padding: 5px 14px;
+}
+
+.today-saved-page {
+  background: #fffdf7;
+}
+
+.today-saved-header,
+.today-saved-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.today-saved-header {
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: var(--border-thick);
+}
+
+.today-saved-header h2 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+
+.today-saved-stamp {
+  padding: 5px 9px;
+  border: var(--border-thick);
+  box-shadow: 2px 2px 0 var(--ink);
+  background: var(--accent-mint);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.today-saved-section {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 2px solid var(--ink);
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 27px,
+      rgba(17, 17, 17, 0.09) 27px,
+      rgba(17, 17, 17, 0.09) 28px
+    ),
+    #fffdf7;
+}
+
+.today-saved-section h3,
+.today-saved-photo-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.today-saved-section p {
+  margin: 0;
+  color: #111111;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.today-saved-photo-card {
+  margin-bottom: 14px;
+}
+
+#goal-crushed-badge {
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px 0 12px;
+  padding: 8px 12px;
+  border: 3px solid #111111;
+  box-shadow: 3px 3px 0 #111111;
+  background: var(--accent-mint);
+  color: #111111;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  #view-today,
+  #view-today > *,
+  #view-onboarding {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .page-header,
+  .card,
+  .save-bar {
+    max-width: 100%;
+  }
+
+  .target-row,
+  .quick-dates,
+  .card-header-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .habit-row {
+    min-width: 0;
+    padding: 10px;
+  }
+
+  .score-buttons {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .score-btn {
+    width: 100%;
+    min-height: 44px;
+    height: auto;
+  }
+
+  .today-saved-header {
+    align-items: flex-start;
+  }
+
+  .today-saved-actions {
+    width: 100%;
+  }
+}
+.goal-confetti-piece {
+  position: fixed;
+  top: -14px;
+  z-index: 120;
+  width: 8px;
+  height: 13px;
+  pointer-events: none;
+  animation: goal-confetti-fall var(--confetti-duration, 2.5s) ease-in forwards;
+}
+
+@keyframes goal-confetti-fall {
+  to {
+    transform: translate3d(var(--confetti-drift, 0), 110vh, 0) rotate(720deg);
+    opacity: 0;
+  }
+}

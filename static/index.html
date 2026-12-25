@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FFD600" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <title>PAGE 365</title>
+  <link rel="stylesheet" href="css/base.css?v=3" />
+  <link rel="stylesheet" href="css/drawer.css" />
+  <link rel="stylesheet" href="css/today.css?v=4" />
+  <link rel="stylesheet" href="css/habits.css?v=6" />
+  <link rel="stylesheet" href="css/books.css" />
+  <link rel="stylesheet" href="css/library.css?v=3" />
+  <link rel="stylesheet" href="css/accomplishments.css?v=1" />
+  <link rel="stylesheet" href="css/recaps.css?v=1" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header id="topbar" class="topbar hidden">
+    <button type="button" id="hamburger-btn" class="hamburger-btn" aria-label="Open menu">☰</button>
+    <span class="topbar-brand">PAGE 365</span>
+    <span id="topbar-section" class="topbar-section">Today's Page</span>
+  </header>
+  <div id="accomplishment-toast" class="accomplishment-toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Slide-out Side Navigation Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+  <nav id="side-drawer" class="drawer" aria-label="Main navigation">
+    <div class="drawer-header">
+      <span class="drawer-title">PAGE 365</span>
+      <button type="button" id="drawer-close-btn" class="drawer-close" aria-label="Close menu">×</button>
+    </div>
+    <button type="button" class="drawer-link active" data-route="today">TODAY'S PAGE</button>
+    <button type="button" class="drawer-link" data-route="calendar">CALENDAR</button>
+    <button type="button" class="drawer-link" data-route="library">THE LIBRARY</button>
+    <button type="button" class="drawer-link" data-route="recaps">WEEKLY &amp; MONTHLY RECAPS</button>
+    <button type="button" class="drawer-link" data-route="habits">HABIT GRAPHS</button>
+    <button type="button" class="drawer-link" data-route="accomplishments">🏆 ACCOMPLISHMENTS</button>
+    <button type="button" class="drawer-link" data-route="settings">SETTINGS (AI &amp; BYOK)</button>
+    <button type="button" class="drawer-link" data-route="queries">QUERIES &amp; FEEDBACK</button>
+  </nav>
+
+  <div class="container">
+    <!-- Onboarding View (First-time setup) -->
+    <section id="view-onboarding" class="card hidden">
+      <header class="section-header">
+        <h1>PAGE 365</h1>
+        <p class="subtitle">Name your book, add 2 to 5 daily habits, and pick your reminder time.</p>
+      </header>
+
+      <div class="field-group">
+        <label for="onboarding-book-title">1. NAME YOUR BOOK</label>
+        <input type="text" id="onboarding-book-title" placeholder="e.g., Alex's 2026 Book" maxlength="80" required />
+      </div>
+
+      <div class="field-group">
+        <label for="habit-input">2. Daily Habits (<span id="habit-count">0</span>/5)</label>
+        <div class="inline-row">
+          <input type="text" id="habit-input" placeholder="e.g. Read 10 pages, Workout, Meditate" maxlength="60" />
+          <button type="button" id="add-habit-btn" class="btn-secondary">Add</button>
+        </div>
+        <ul id="onboarding-habit-list" class="habit-draft-list"></ul>
+      </div>
+
+      <div class="field-group">
+        <label for="reminder-time-input">3. Daily Reminder Time</label>
+        <input type="time" id="reminder-time-input" value="21:30" required />
+        <p class="hint">Used for browser notifications while this tab is open.</p>
+      </div>
+
+      <p id="onboarding-error" class="error-text hidden"></p>
+      <button type="button" id="start-btn" class="btn-primary">START PAGE 365</button>
+    </section>
+
+    <!-- View 1: Today's Page -->
+    <section id="view-today" class="hidden">
+      <header class="page-header">
+        <div>
+          <h1 id="page-title">PAGE 001 / 365</h1>
+          <p id="today-date" class="subtitle">YYYY-MM-DD</p>
+        </div>
+        <div id="reminder-pill" class="reminder-pill">Reminder: 21:30</div>
+      </header>
+
+      <section id="future-banner" class="banner hidden"></section>
+
+      <section id="today-saved-page" class="card today-saved-page hidden">
+        <div class="today-saved-header">
+          <h2 id="today-saved-heading"></h2>
+          <div class="today-saved-actions">
+            <span class="today-saved-stamp">SAVED ✓</span>
+            <button type="button" id="today-edit-page-btn" class="btn-secondary">EDIT PAGE ✎</button>
+          </div>
+        </div>
+        <div id="goal-crushed-badge" class="goal-crushed-badge hidden"></div>
+        <section id="today-saved-photo-card" class="today-saved-photo-card hidden">
+          <h3>PHOTOS</h3>
+          <div id="today-saved-photos" class="photo-grid"></div>
+        </section>
+        <section class="today-saved-section">
+          <h3>TODAY'S ENTRY</h3>
+          <p id="today-saved-note"></p>
+        </section>
+        <section id="today-saved-future-section" class="today-saved-section hidden">
+          <h3>NOTE TO FUTURE SELF</h3>
+          <p id="today-saved-future-note"></p>
+        </section>
+        <section class="today-saved-section">
+          <h3>HABIT SCORES</h3>
+          <div id="today-saved-habits" class="book-habit-pills"></div>
+        </section>
+      </section>
+
+      <div id="today-edit-form">
+      <section class="card">
+        <div class="card-header-row">
+          <h2>Photos</h2>
+          <label for="photo-input" class="btn-secondary file-label">+ Add Photos</label>
+          <input type="file" id="photo-input" accept="image/*" multiple class="hidden" />
+        </div>
+        <div id="photo-grid" class="photo-grid">
+          <p class="empty-hint">No photos added yet.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <label for="today-note">Today's Note</label>
+        <textarea id="today-note" rows="5" placeholder="Dump your thoughts, wins, gratitude, or reflections for today..."></textarea>
+      </section>
+
+      <section class="card">
+        <label for="future-note">Note for Tomorrow / Future</label>
+        <textarea id="future-note" rows="3" placeholder="Leave a reminder or message for your future self..."></textarea>
+        <div class="target-row">
+          <span class="target-label">Deliver on:</span>
+          <div class="quick-dates">
+            <button type="button" class="btn-chip" data-preset="tomorrow">Tomorrow</button>
+            <button type="button" class="btn-chip" data-preset="next-week">Next Week</button>
+            <button type="button" class="btn-chip" data-preset="none">None</button>
+          </div>
+          <input type="date" id="future-date-picker" />
+          <input type="time" id="future-time-picker" value="09:00" />
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Daily Habits (1–5)</h2>
+        <div id="habit-rating-list" class="habit-rating-list"></div>
+      </section>
+
+      <div class="save-bar">
+        <button type="button" id="save-btn" class="btn-save-page">SAVE PAGE ✓</button>
+        <span id="save-status" class="save-status"></span>
+      </div>
+      </div>
+    </section>
+
+    <!-- View 2: Habit Graphs & Editor -->
+    <section id="view-habits" class="hidden">
+      <section class="card">
+        <div class="card-header-row">
+          <h2>Habit Progress (1–5 Scale)</h2>
+          <span id="habit-color-badge" class="habit-color-badge hidden"></span>
+        </div>
+        <div class="graph-controls">
+          <select id="graph-habit-select"></select>
+          <div class="range-toggles">
+            <button type="button" class="btn-chip active" data-range="daily">Daily</button>
+            <button type="button" class="btn-chip" data-range="weekly">Weekly</button>
+            <button type="button" class="btn-chip" data-range="monthly">Monthly</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="habit-chart"></canvas>
+        </div>
+        <p id="chart-empty" class="empty-hint hidden">No scores logged yet for this habit.</p>
+      </section>
+
+      <section class="card">
+        <h2>Manage Habits</h2>
+        <div class="inline-row">
+          <input type="text" id="new-habit-name" placeholder="Add a new habit..." maxlength="60" />
+          <button type="button" id="create-habit-btn" class="btn-secondary">Add Habit</button>
+        </div>
+        <div id="habit-editor-list" class="habit-editor-list"></div>
+      </section>
+    </section>
+
+    <!-- View 3: Accomplishments -->
+    <section id="view-accomplishments" class="hidden">
+      <header class="page-header accomplishments-header">
+        <h1>🏆 ACCOMPLISHMENTS</h1>
+        <span id="accomplishments-count" class="accomplishments-count">★ 0 GOALS CRUSHED</span>
+      </header>
+      <div id="accomplishments-list" class="accomplishments-list"></div>
+    </section>
+
+    <!-- View 3: Calendar -->
+    <section id="view-calendar" class="hidden">
+      <section class="card calendar-toolbar-card">
+        <div class="calendar-toolbar">
+          <h2 id="calendar-heading">Calendar</h2>
+          <label for="calendar-month-input">MONTH
+            <input type="month" id="calendar-month-input" />
+          </label>
+        </div>
+      </section>
+      <section class="card calendar-card">
+        <div id="calendar-grid" class="calendar-grid"></div>
+        <p id="calendar-empty" class="empty-hint hidden">No pages logged for this month yet.</p>
+      </section>
+      <div id="calendar-day-modal" class="recap-modal hidden" role="dialog" aria-modal="true" aria-labelledby="calendar-preview-heading">
+        <section class="card recap-modal-card calendar-preview-card">
+          <div class="card-header-row">
+            <h2 id="calendar-preview-heading">DAY PREVIEW</h2>
+            <button type="button" id="calendar-modal-close" class="btn-secondary">CLOSE [X]</button>
+          </div>
+          <div id="calendar-day-preview"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- View 4: The Library -->
+    <section id="view-library" class="hidden">
+      <section id="library-shelf-stage" class="library-stage">
+        <header class="library-shelf-header">
+          <div>
+            <p id="library-book-title" class="library-book-title"></p>
+            <p class="library-eyebrow">YOUR YEAR IN PAGES</p>
+            <h1>THE LIBRARY</h1>
+          </div>
+          <div class="library-year-control">
+            <button type="button" id="library-prev-year" class="btn-secondary" aria-label="Previous year">←</button>
+            <span id="library-year-label"></span>
+            <button type="button" id="library-next-year" class="btn-secondary" aria-label="Next year">→</button>
+          </div>
+        </header>
+        <div id="library-bookshelf" class="library-bookshelf" aria-label="Monthly books"></div>
+      </section>
+
+      <section id="library-contents-stage" class="library-stage hidden">
+        <button type="button" id="library-back-to-shelf" class="library-bookmark">← Back to Shelf</button>
+        <header class="library-contents-header">
+          <p class="library-eyebrow">TABLE OF CONTENTS</p>
+          <h1 id="library-contents-title"></h1>
+        </header>
+        <div id="library-chapters" class="library-chapters"></div>
+        <button type="button" id="library-open-month" class="btn-primary library-open-month">OPEN ENTIRE MONTH BOOK →</button>
+      </section>
+
+      <section id="library-reading-stage" class="library-stage hidden">
+        <div class="library-reader-toolbar">
+          <button type="button" id="library-back-to-chapters" class="library-bookmark">← Chapters</button>
+          <strong id="library-chapter-title"></strong>
+        </div>
+        <div id="library-book-stage" class="book-stage library-book-stage">
+          <div id="library-under-page" class="book-page book-under-page library-book-page"></div>
+          <div id="library-active-page" class="book-page book-active-page library-book-page"></div>
+          <button type="button" id="library-edge-prev" class="book-edge-zone book-edge-prev" aria-label="Previous page"></button>
+          <button type="button" id="library-edge-next" class="book-edge-zone book-edge-next" aria-label="Next page"></button>
+        </div>
+        <div id="library-reader-position" class="library-reader-position" aria-live="polite"></div>
+      </section>
+
+      <div class="library-page-finder-wrap">
+        <div id="library-page-finder-popover" class="library-page-finder hidden">
+          <label for="library-page-finder-input">FIND PAGE (1–365)</label>
+          <div class="library-page-finder-row">
+            <input type="number" id="library-page-finder-input" min="1" max="365" inputmode="numeric" />
+            <button type="button" id="library-page-finder-go" class="btn-secondary">GO</button>
+          </div>
+          <p id="library-page-finder-status" class="hint" aria-live="polite"></p>
+        </div>
+        <button type="button" id="library-page-finder-toggle" class="library-page-finder-toggle">PAGE #</button>
+      </div>
+    </section>
+
+    <!-- View 4: Weekly & Monthly Recaps -->
+    <section id="view-recaps" class="hidden">
+      <section class="card">
+        <div class="recap-selector-bar">
+          <div class="toggle-group">
+            <button type="button" class="btn-chip active" data-recap-scope="week">WEEKLY RECAP</button>
+            <button type="button" class="btn-chip" data-recap-scope="month">MONTHLY RECAP</button>
+          </div>
+          <div class="inline-row">
+            <button type="button" id="recap-prev-btn" class="btn-secondary">◀ Prev</button>
+            <input type="week" id="recap-week-input" />
+            <input type="month" id="recap-month-input" class="hidden" />
+            <button type="button" id="recap-next-btn" class="btn-secondary">Next ▶</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <p id="recap-book-title" class="recap-book-title"></p>
+        <h2 id="recap-period-heading">Period Stats</h2>
+        <div class="recap-stats">
+          <div class="recap-stat-box">
+            <div class="recap-stat-label">DAYS LOGGED</div>
+            <div id="recap-days-logged" class="recap-stat-value">0 / 7</div>
+          </div>
+          <div class="recap-stat-box">
+            <div class="recap-stat-label">TOP HABIT</div>
+            <div id="recap-top-habit" class="recap-stat-value">—</div>
+          </div>
+        </div>
+        <div id="recap-habit-pills" class="book-habit-pills"></div>
+      </section>
+
+      <!-- AI Wrap Card -->
+      <section id="recap-ai-card" class="card recap-ai-card hidden">
+        <div class="card-header-row">
+          <h2 id="recap-ai-heading">✨ AI WEEKLY WRAP</h2>
+          <button type="button" id="generate-ai-wrap-btn" class="btn-chip">✨ GENERATE AI WRAP</button>
+        </div>
+        <div id="ai-wrap-output" class="ai-wrap-output">
+          <p class="empty-hint">Click "✨ GENERATE AI WRAP" to summarize this period's notes and wins.</p>
+        </div>
+      </section>
+
+      <!-- Custom Recap Categories -->
+      <section class="card">
+        <div class="card-header-row">
+          <h2>Recap Categories</h2>
+          <button type="button" id="recap-mode-toggle" class="btn-chip">READ CARD MODE</button>
+        </div>
+        <div class="inline-row recap-category-controls" style="margin-bottom: 14px;">
+          <input type="text" id="new-category-input" placeholder="Add a custom category (e.g. Gratitude, Health)..." maxlength="60" />
+          <button type="button" id="add-category-btn" class="btn-secondary">+ Add Category</button>
+        </div>
+        <div id="recap-categories-list" class="recap-categories-list"></div>
+      </section>
+
+      <div class="save-bar">
+        <button type="button" id="save-recap-btn" class="btn-save-page">SAVE RECAP ✓</button>
+        <span id="recap-status" class="save-status"></span>
+      </div>
+
+      <section class="card recap-archive-card">
+        <h2>SAVED RECAP ARCHIVE</h2>
+        <div id="recap-archive-list" class="recap-archive-list">
+          <p class="empty-hint">No saved recaps yet.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- View 5: Settings (AI & BYOK) -->
+    <section id="view-settings" class="hidden">
+      <section class="card">
+        <h2>My Book</h2>
+        <div class="field-group">
+          <label for="settings-book-title">NAME YOUR BOOK</label>
+          <input type="text" id="settings-book-title" maxlength="80" required />
+        </div>
+        <button type="button" id="save-book-title-btn" class="btn-secondary">SAVE BOOK TITLE ✓</button>
+        <p id="book-title-status" class="hint" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card">
+        <h2>Local Backup</h2>
+        <p class="hint">Export or restore your pages, photos, habits, and recaps. Your AI key is not included.</p>
+        <div class="inline-row">
+          <button type="button" id="export-backup-btn" class="btn-secondary">EXPORT BACKUP</button>
+          <button type="button" id="import-backup-btn" class="btn-secondary">IMPORT BACKUP</button>
+          <input type="file" id="import-backup-file" accept=".json,application/json" class="hidden" />
+        </div>
+        <p id="backup-status" class="hint" role="status" aria-live="polite"></p>
+        <p id="legacy-migration-status" class="hint" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card">
+        <h2>AI Features (Optional BYOK)</h2>
+        <p class="hint" style="margin-bottom: 14px;">
+          AI works only when you enable it and have an internet connection. Your API key stays in this browser and is sent directly to the selected provider.
+        </p>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="ai-enabled-toggle" />
+          <span>Enable AI Features</span>
+        </label>
+
+        <div class="field-group">
+          <label for="ai-provider-select">LLM Provider</label>
+          <select id="ai-provider-select">
+            <option value="gemini">Google Gemini</option>
+            <option value="openai">OpenAI</option>
+            <option value="groq">Groq / OpenAI-Compatible</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="ai-api-key-input">API Key</label>
+          <input type="password" id="ai-api-key-input" placeholder="Paste your API key..." />
+        </div>
+
+        <div class="inline-row">
+          <button type="button" id="save-settings-btn" class="btn-secondary">SAVE SETTINGS ✓</button>
+          <button type="button" id="test-ai-key-btn" class="btn-secondary">TEST API KEY</button>
+          <span id="settings-status" class="save-status"></span>
+        </div>
+        <p id="ai-key-status" class="ai-key-status hidden" role="status"></p>
+        <p id="ai-key-test-status" class="hint" role="status"></p>
+      </section>
+    </section>
+
+    <!-- View 6: Queries & Feedback -->
+    <section id="view-queries" class="hidden">
+      <section class="card">
+        <h2>Queries &amp; Feedback</h2>
+        <p class="hint" style="margin-bottom: 14px;">Send bugs, feature ideas, or questions directly via your email app.</p>
+
+        <div class="toggle-group" style="margin-bottom: 14px; flex-wrap: wrap;">
+          <button type="button" class="btn-chip active" data-query-cat="BUG / PROBLEM">BUG / PROBLEM</button>
+          <button type="button" class="btn-chip" data-query-cat="NEW IDEA / ADVANCEMENT">NEW IDEA / ADVANCEMENT</button>
+          <button type="button" class="btn-chip" data-query-cat="GENERAL QUERY">GENERAL QUERY</button>
+        </div>
+
+        <label for="query-message-input">Your Message</label>
+        <textarea id="query-message-input" rows="5" placeholder="Describe your issue, idea, or question..."></textarea>
+
+        <p id="query-message-status" class="hint" role="status" aria-live="polite"></p>
+        <div class="feedback-email-actions">
+          <button type="button" id="send-query-email-btn" class="btn-primary">SEND EMAIL TO DEVELOPER ✉</button>
+          <div class="feedback-email-fallback">
+            <button type="button" id="copy-developer-email-btn" class="btn-secondary">Copy Email</button>
+            <span class="feedback-email-address">shaikummekulsum2712@gmail.com</span>
+            <span id="copy-developer-email-status" class="feedback-copy-status hidden" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="photo-lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button type="button" id="lightbox-close-btn" class="lightbox-close" aria-label="Close image">CLOSE [X]</button>
+    <img id="lightbox-img" src="" alt="Full size memory" />
+  </div>
+
+  <script src="js/chart.js?v=1"></script>
+  <script type="module" src="js/router.js?v=12"></script>
+</body>
+</html>

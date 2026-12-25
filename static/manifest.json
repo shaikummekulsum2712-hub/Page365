@@ -1,0 +1,18 @@
+{
+  "name": "PAGE 365",
+  "short_name": "PAGE 365",
+  "description": "Offline-first daily journal, habit tracker, and physical book archive.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F1EA",
+  "theme_color": "#FFD600",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
